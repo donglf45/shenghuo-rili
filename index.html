@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生活日历订阅</title>
+<style>
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;max-width:720px;margin:60px auto;padding:0 20px;line-height:1.8}
+code{background:#f4f4f5;padding:2px 6px;border-radius:4px;word-break:break-all}
+a{color:#0969da}
+</style>
+</head>
+<body>
+<h1>📅 生活日历</h1>
+<p>订阅地址（在手机「日历 → 添加已订阅的日历」中粘贴）：</p>
+<p><code id="u">加载中…</code></p>
+<p>或直接下载：<a href="calendar.ics">calendar.ics</a></p>
+<script>
+document.getElementById('u').textContent = location.origin + location.pathname.replace(/index\.html$/,'') + 'calendar.ics';
+</script>
+</body>
+</html>
