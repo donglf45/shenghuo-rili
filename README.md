@@ -10,4 +10,4 @@
 
 ## 订阅
 Actions 首次运行成功后：
-    https://<你的用户名>.github.io/life-calendar/calendar.ics
+    https://donglf45.github.io/shenghuo-rili/calendar.ics
