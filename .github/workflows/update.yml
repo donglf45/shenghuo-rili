@@ -31,9 +31,22 @@ jobs:
 
       - run: python calendar_gen.py
 
-      - run: |
+      # 生成的文件叫 my_calendar.ics，统一复制成 calendar.ics 再发布
+      - name: 准备发布目录
+        run: |
+          set -e
+          ls -la
+          SRC="my_calendar.ics"
+          [ -f "$SRC" ] || SRC="calendar.ics"
+          if [ ! -f "$SRC" ]; then
+            echo "错误：没找到生成的 ics 文件"
+            exit 1
+          fi
+          cp "$SRC" calendar.ics
           mkdir -p site
-          cp calendar.ics index.html site/
+          cp calendar.ics site/
+          cp index.html site/ 2>/dev/null || echo "<meta http-equiv='refresh' content='0;url=calendar.ics'>" > site/index.html
+          echo "OK 事件条数：$(grep -c 'BEGIN:VEVENT' calendar.ics)"
 
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -42,9 +55,11 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 
-      - run: |
+      - name: 回写缓存
+        if: always()
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f holiday_cache.json || true
+          git add -f holiday_cache.json calendar.ics 2>/dev/null || true
           git commit -m "更新节假日缓存" || exit 0
-          git push
+          git push || exit 0
