@@ -1,1 +1,1 @@
-requests>=2.28
+lunar_python==8.1.4
