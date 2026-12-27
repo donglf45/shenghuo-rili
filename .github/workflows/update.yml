@@ -24,17 +24,20 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: 生成日历
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+
+      - name: 生成节假日+农历+节气
         run: python calendar_gen.py
 
+      - name: 合并黄历宜忌
+        run: python huangli_merge.py
+
+      - name: 生成天气
+        run: python huangli_gen.py || true
+
       - name: 准备发布目录
-        run: |
-          set -e
-          test -f calendar.ics || { echo "没找到 calendar.ics"; exit 1; }
-          mkdir -p site
-          cp calendar.ics site/
-          [ -f weather.ics ] && cp weather.ics site/
-          [ -f index.html ] && cp index.html site/ || true
+        run: mkdir -p site && cp calendar.ics site/ && ([ -f weather.ics ] && cp weather.ics site/ || true) && ([ -f index.html ] && cp index.html site/ || true)
 
       - name: 上传 Pages 产物
         uses: actions/upload-pages-artifact@v3
