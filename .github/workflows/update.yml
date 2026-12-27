@@ -27,10 +27,10 @@ jobs:
       - name: 生成日历
         run: python calendar_gen.py
 
-- name: 准备发布目录
+      - name: 准备发布目录
         run: |
           set -e
-          test -f calendar.ics || { echo "错误：没找到 calendar.ics"; exit 1; }
+          test -f calendar.ics || { echo "没找到 calendar.ics"; exit 1; }
           mkdir -p site
           cp calendar.ics site/
           [ -f weather.ics ] && cp weather.ics site/
