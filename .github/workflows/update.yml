@@ -27,16 +27,14 @@ jobs:
       - name: 生成日历
         run: python calendar_gen.py
 
-      - name: 准备发布目录
+- name: 准备发布目录
         run: |
           set -e
-          SRC="my_calendar.ics"
-          [ -f "$SRC" ] || SRC="calendar.ics"
-          cp "$SRC" calendar.ics
+          test -f calendar.ics || { echo "错误：没找到 calendar.ics"; exit 1; }
           mkdir -p site
           cp calendar.ics site/
-          [ -f index.html ] && cp index.html site/
           [ -f weather.ics ] && cp weather.ics site/
+          [ -f index.html ] && cp index.html site/ || true
 
       - name: 上传 Pages 产物
         uses: actions/upload-pages-artifact@v3
